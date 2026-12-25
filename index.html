@@ -51,6 +51,7 @@ h2.title{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.
 .balloon::after{content:'';position:absolute;left:50%;bottom:-14px;width:1px;height:16px;background:rgba(255,255,255,.4)}
 .balloon.pop{transform:scale(1.5);opacity:0;pointer-events:none}
 #balloonNote{min-height:1.6em;color:var(--gold2);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem}
+#balloonNote img{max-width:100%}
 #cards{background:linear-gradient(180deg,#fbe9e6,#f6dcdc);color:#3a2126;padding:56px 0;text-align:center}
 .cardgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:420px;margin:20px auto 0;padding:0 16px}
 .flip{perspective:900px;height:124px;border:0;background:none;padding:0;cursor:pointer}
@@ -221,18 +222,36 @@ h2.title{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.
 
   var colors=['#e7c07a','#e79aae','#f2e2c4','#d9a066','#c9a9d6'];
   var field=document.getElementById('balloonfield'), note=document.getElementById('balloonNote');
-  var hidden=['you make ordinary days feel like constellations.','i’d find you in every universe.','my favourite hello is you.','ten years from now, still you.'];
+  var notes=['you make ordinary days feel like constellations.','i’d find you in every universe.','my favourite hello is you.','ten years from now, still you.','your laugh is my favourite sound.','home is wherever you are.'];
+  var prizes=[
+    {t:'note', x:notes[0]},
+    {t:'photo', src:IMGS[1][0], x:'quiet mornings with you'},
+    {t:'note', x:notes[1]},
+    {t:'photo', src:IMGS[4][0], x:'a field of blue, just us'},
+    {t:'note', x:notes[2]},
+    {t:'photo', src:IMGS[5][0], x:'every sunset, claimed by us'},
+    {t:'note', x:notes[3]},
+    {t:'note', x:notes[4]},
+    {t:'photo', src:IMGS[8][0], x:'my favourite person'},
+    {t:'note', x:notes[5]}
+  ];
   var popped=0;
   for(var i=0;i<10;i++){
     var b=document.createElement('button'); b.className='balloon';
     b.style.backgroundImage='radial-gradient(circle at 34% 28%, rgba(255,255,255,.55), transparent 45%)';
     b.style.backgroundColor=colors[i%colors.length];
     b.setAttribute('aria-label','balloon');
+    b.dataset.i=i;
     b.addEventListener('click',function(){
       if(this.classList.contains('pop')) return;
       this.classList.add('pop'); popped++;
-      if(popped===3||popped===6) note.textContent=hidden[(popped/3)-1];
-      if(popped>=10) note.textContent='You popped them all! ❤️ you always find the good ones.';
+      var p=prizes[+this.dataset.i];
+      if(p.t==='photo'){
+        note.innerHTML='<img src="'+p.src+'" alt="surprise photo" style="width:58%;max-width:230px;border-radius:18px;display:block;margin:6px auto 8px;box-shadow:0 14px 30px rgba(0,0,0,.55)"><span>'+p.x+'</span>';
+      } else {
+        note.textContent=p.x;
+      }
+      if(popped>=10) note.innerHTML='<span>You popped them all! ❤️ you always find the good ones.</span>';
     });
     field.appendChild(b);
   }
