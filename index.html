@@ -225,7 +225,8 @@ h2.title{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.
   var popped=0;
   for(var i=0;i<10;i++){
     var b=document.createElement('button'); b.className='balloon';
-    b.style.background='radial-gradient(circle at 34% 28%,#fff8,transparent 45%), '+colors[i%colors.length];
+    b.style.backgroundImage='radial-gradient(circle at 34% 28%, rgba(255,255,255,.55), transparent 45%)';
+    b.style.backgroundColor=colors[i%colors.length];
     b.setAttribute('aria-label','balloon');
     b.addEventListener('click',function(){
       if(this.classList.contains('pop')) return;
