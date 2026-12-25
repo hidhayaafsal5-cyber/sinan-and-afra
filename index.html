@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinan &amp; Afra — our universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0709;--gold:#e2b76a;--gold2:#f3d7a2;--cream:#f6ecdc;--rose:#e98aa0;--navy:#0c1226}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--ink);color:var(--cream);font-family:'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.center{text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+h2.title{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(1.6rem,6vw,2.2rem);margin:.2em 0}
+#gate{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#050304}
+#gate .door{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.5s cubic-bezier(.25,.8,.25,1),opacity 1.2s ease;transform-origin:50% 50%}
+#gate.open .door{transform:scale(1.7);opacity:0}
+#gate .glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 55%,rgba(255,220,150,.45),transparent 70%);opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+#gate.open .glow{opacity:1}
+#gate .gate-ui{position:absolute;inset:auto 0 26px 0;display:flex;justify-content:center;transition:opacity .5s ease}
+#gate.open .gate-ui{opacity:0;pointer-events:none}
+.tapbtn{background:rgba(11,7,9,.55);border:1px solid rgba(226,183,106,.55);color:var(--gold2);padding:12px 22px;border-radius:999px;font-family:'Jost',sans-serif;letter-spacing:.18em;font-size:12px;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px)}
+.intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;transform:translateY(18px);transition:opacity 1s ease .5s,transform 1s ease .5s;pointer-events:none}
+#gate.open .intro{opacity:1;transform:none;pointer-events:auto}
+.intro img.dance{width:64vw;max-width:21rem;max-height:46vh;object-fit:contain;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 60px rgba(226,183,106,.25);background:#120d10}
+.intro h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.4rem,11vw,3.6rem);margin:18px 0 4px;letter-spacing:.02em}
+.intro h1 em{color:var(--gold);font-style:italic}
+.intro .small{letter-spacing:.34em;font-size:11px;color:var(--gold);text-transform:uppercase;margin:0 0 18px}
+.btn{display:inline-block;padding:13px 30px;border-radius:999px;border:1px solid rgba(226,183,106,.65);color:var(--gold2);text-decoration:none;letter-spacing:.16em;font-size:12px;text-transform:uppercase;font-family:'Jost',sans-serif;background:rgba(20,13,16,.55);cursor:pointer}
+.btn:hover{background:rgba(226,183,106,.14)}
+#gallery{background:linear-gradient(180deg,#f7efe0,#f3e6d0);color:#2b2a26;padding:56px 0 60px;position:relative;overflow:hidden}
+#gallery .script{font-family:'Cormorant Garamond',serif;font-style:italic;color:#b08a4a;font-size:1.5rem;margin:0}
+#gallery .diamond{width:64px;height:1px;background:linear-gradient(90deg,transparent,#c9a45e,transparent);margin:12px auto;position:relative}
+.ringbox{position:relative;width:min(88vw,420px);height:min(88vw,420px);margin:18px auto 6px;touch-action:none;user-select:none}
+.ringbox .ringline{position:absolute;inset:8%;border:1px dashed rgba(190,150,85,.55);border-radius:50%}
+.ringbox .ringline.inner{inset:31%}
+.ring{position:absolute;inset:0}
+.ring button{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;padding:0;overflow:hidden;background:#ddd;box-shadow:0 6px 16px rgba(0,0,0,.22);cursor:pointer;transform-origin:center}
+.ring button img{width:100%;height:100%;object-fit:cover;display:block}
+.centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28);cursor:zoom-in;padding:0;background:#fff}
+.centre img{width:100%;height:100%;object-fit:cover;display:block}
+#gallery .caption{min-height:1.4em;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:#6a5a3d;text-align:center;margin:6px 0 2px}
+#gallery .hint{text-align:center;letter-spacing:.22em;font-size:11px;color:#8a7a5e;text-transform:uppercase}
+#balloons{background:radial-gradient(80% 60% at 50% 0%,#1a1430,#0b0709 70%);padding:56px 0;text-align:center}
+#balloons .sub{color:#b9a98f;font-size:.95rem;margin-top:0}
+.balloonfield{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 6px;max-width:440px;margin:22px auto 6px;padding:0 14px}
+.balloon{aspect-ratio:.8;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;border:0;cursor:pointer;position:relative;transition:transform .35s ease,opacity .35s ease;box-shadow:inset -8px -12px 18px rgba(0,0,0,.18),inset 6px 8px 14px rgba(255,255,255,.3)}
+.balloon::after{content:'';position:absolute;left:50%;bottom:-14px;width:1px;height:16px;background:rgba(255,255,255,.4)}
+.balloon.pop{transform:scale(1.5);opacity:0;pointer-events:none}
+#balloonNote{min-height:1.6em;color:var(--gold2);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem}
+#cards{background:linear-gradient(180deg,#fbe9e6,#f6dcdc);color:#3a2126;padding:56px 0;text-align:center}
+.cardgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:420px;margin:20px auto 0;padding:0 16px}
+.flip{perspective:900px;height:124px;border:0;background:none;padding:0;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:10px;backface-visibility:hidden;font-size:.86rem;line-height:1.3}
+.flip .front{background:#fff;color:#8a5a64;letter-spacing:.14em;text-transform:uppercase;font-size:11px;box-shadow:0 8px 18px rgba(120,60,70,.15)}
+.flip .back{background:linear-gradient(160deg,#fff8f1,#ffe9e6);transform:rotateY(180deg);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:#5a2c35;box-shadow:0 8px 18px rgba(120,60,70,.15)}
+#hearts{background:radial-gradient(80% 70% at 50% 20%,#16224a,#0a1020 75%);padding:56px 0;text-align:center;position:relative}
+.heartpond{position:relative;height:230px;max-width:420px;margin:16px auto 0;overflow:hidden}
+.heartpond button{position:absolute;border:0;background:none;font-size:30px;cursor:pointer;transition:transform .2s ease,opacity .3s ease;line-height:1}
+.heartpond button.gone{transform:scale(2);opacity:0;pointer-events:none}
+#heartCount{color:var(--gold2);letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+#gifts{background:linear-gradient(180deg,#120c0f,#0b0709);padding:56px 0 60px;text-align:center}
+#gifts .tease{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,7vw,2.3rem);margin:.2em 0;font-weight:500}
+#gifts .tease2{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:1.4rem;margin:.1em 0 16px}
+.giftgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:460px;margin:24px auto 0;padding:0 16px;text-align:left}
+.gift{background:rgba(255,255,255,.045);border:1px solid rgba(226,183,106,.22);border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.gift .n{font-size:.9rem;line-height:1.3;color:#f4e8d4}
+.gift .pr{color:var(--gold2);font-weight:600;font-size:.95rem}
+.gift a{margin-top:auto;text-decoration:none;color:#1a0f08;background:linear-gradient(180deg,#f0d49f,#d3a961);padding:8px 12px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+#letter{background:linear-gradient(180deg,#f7efe0,#efe0c9);color:#33291c;padding:56px 0}
+.paper{background:#fffdf7;border:1px solid rgba(190,150,85,.5);border-radius:18px;box-shadow:0 14px 40px rgba(120,90,40,.16);padding:26px 22px;max-width:460px;margin:0 auto;font-family:'Cormorant Garamond',serif;font-size:1.12rem;line-height:1.6}
+.paper h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;margin:0 0 10px}
+.paper p{margin:0 0 12px}
+.paper .sign{text-align:right;font-style:italic;margin-top:10px}
+#question{background:radial-gradient(70% 60% at 50% 100%,rgba(226,183,106,.28),transparent 70%),linear-gradient(180deg,#0d0809,#150d10);padding:70px 0 90px;text-align:center}
+#question h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.8rem,8vw,2.6rem);margin:.2em 0;line-height:1.15}
+#question .btns{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+#answer{min-height:2em;margin-top:18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--gold2)}
+.sparkle-rain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.sparkle-rain i{position:absolute;top:-20px;font-size:14px;opacity:.9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<section id="gate">
+  <img class="door" src="https://sinan-and-afra-3r.app.pally.site/_pally/images/17c99b4344c7aa88055aac0b2850d7c7.jpg" alt="Black and gold double doors">
+  <div class="glow"></div>
+  <div class="intro">
+    <img class="dance" src="https://sinan-and-afra-3r.app.pally.site/_pally/images/c5b0832100d89914f596501531e4b687.gif" alt="A cute cartoon couple dancing together">
+    <h1>Sinan <em>&amp;</em> Afra</h1>
+    <p class="small">our universe</p>
+    <a class="btn" href="#gallery">Step inside</a>
+  </div>
+  <div class="gate-ui"><button class="tapbtn" id="openDoors">Tap to open the doors</button></div>
+</section>
+
+<section id="gallery">
+  <div class="wrap center">
+    <p class="script">Moments</p>
+    <h2 class="title">Our Gallery</h2>
+    <div class="diamond"></div>
+  </div>
+  <div class="ringbox" id="ringbox">
+    <div class="ringline"></div><div class="ringline inner"></div>
+    <div class="ring" id="ring"></div>
+    <button class="centre" id="centreBtn"><img id="centreImg" src="https://sinan-and-afra-3r.app.pally.site/_pally/images/0034db8fa25eff03a8b3e01e48eec23b.jpg" alt="photo"></button>
+  </div>
+  <p class="caption" id="caption"></p>
+  <p class="hint">drag to spin · tap a photo to view</p>
+</section>
+
+<section id="balloons">
+  <div class="wrap">
+    <h2 class="title">Pop the balloons</h2>
+    <p class="sub">a few of them are hiding something.</p>
+    <div class="balloonfield" id="balloonfield"></div>
+    <p id="balloonNote"></p>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <h2 class="title">Four little surprises</h2>
+    <p class="sub" style="color:#8a5a64">tap a card to open it</p>
+    <div class="cardgrid" id="cardgrid"></div>
+  </div>
+</section>
+
+<section id="hearts">
+  <div class="wrap">
+    <h2 class="title" style="color:#f6ecdc">Catch the hearts</h2>
+    <p class="sub" style="color:#a9b4d0">tap one and watch it turn to sparkles</p>
+    <div class="heartpond" id="heartpond"></div>
+    <p id="heartCount">hearts caught: 0</p>
+  </div>
+</section>
+
+<section id="gifts">
+  <div class="wrap">
+    <h2 class="tease">Pick whatever you like 😌</h2>
+    <p class="tease2">Everything at your expense 😂</p>
+    <button class="btn" id="buyBtn">You buy it 😂</button>
+    <div class="giftgrid" id="giftgrid"></div>
+    <p style="font-size:11px;color:#8f7d63;letter-spacing:.1em;margin-top:14px">prices change, check the page</p>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="paper">
+    <h3>Sinan &amp; Afra,</h3>
+    <p>in every version of the universe, I look for you. In some we meet under different stars. In some it takes us longer to find each other. In all of them, I know you the moment you arrive.</p>
+    <p>Thank you for the quiet mornings, the cities we walked through, the flowers you stopped to show me, the sunsets that felt invented for us. You made ordinary days feel like constellations.</p>
+    <p>Whatever this universe asks of us, I want to answer it with you.</p>
+    <p class="sign">stay. — Sinan</p>
+  </div>
+</section>
+
+<section id="question">
+  <div class="wrap">
+    <h2>Afra, will you stay in my universe?</h2>
+    <div class="btns">
+      <button class="btn" data-ans="always">Always</button>
+      <button class="btn" data-ans="forever">Forever</button>
+    </div>
+    <p id="answer"></p>
+  </div>
+</section>
+
+<div class="sparkle-rain" id="sparkles"></div>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate');
+  function openGate(){ if(gate.classList.contains('open')) return; gate.classList.add('open'); }
+  document.getElementById('openDoors').addEventListener('click',openGate);
+  gate.addEventListener('click',function(e){ if(e.target.id==='openDoors') return; if(e.target.closest('a')) return; openGate(); });
+
+  var IMGS=[
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/0034db8fa25eff03a8b3e01e48eec23b.jpg','her laugh, my favourite sound'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/c0550c7615876b0f6eb5a8ba3cd0e48b.jpg','quiet mornings with you'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/f0b69a870f43e52419a0b195d887232a.jpg','city lights, your hand in mine'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/ca0755132a0d07483589e276d331848d.jpg','where the flowers are'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/d35c830c24573c36aee779de19a3b7da.jpg','a field of blue, just us'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/8ac141b8171c90650672feeffb8b1ee3.jpg','every sunset, claimed by us'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/10047ae0b46c50302a941eff76f45996.jpg','you, always you'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/092c10b6a0e1d1fa925849386148bf25.jpg','walking into forever'],
+   ['https://sinan-and-afra-3r.app.pally.site/_pally/images/20104061da33ab8b410c38bda32c313b.jpg','my favourite person']
+  ];
+  var ring=document.getElementById('ring'), centreImg=document.getElementById('centreImg'), caption=document.getElementById('caption');
+  var spin=0, drag=false, last=0, vel=0;
+  IMGS.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.innerHTML='<img src="'+p[0]+'" alt="memory '+(i+1)+'">';
+    b.addEventListener('click',function(ev){ ev.stopPropagation(); centreImg.src=p[0]; caption.textContent=p[1]; });
+    ring.appendChild(b);
+  });
+  var btns=Array.prototype.slice.call(ring.children);
+  function layout(){
+    var w=ring.clientWidth||320, R=w*0.385;
+    btns.forEach(function(b,i){
+      var a=(spin+i*360/btns.length)*Math.PI/180;
+      var x=Math.sin(a)*R, y=-Math.cos(a)*R;
+      b.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    });
+  }
+  caption.textContent=IMGS[0][1];
+  layout();
+  window.addEventListener('resize',layout);
+  var box=document.getElementById('ringbox');
+  box.addEventListener('pointerdown',function(e){ drag=true; last=e.clientX; vel=0; box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove',function(e){ if(!drag) return; var dx=e.clientX-last; last=e.clientX; vel=dx; spin+=dx*0.45; layout(); });
+  box.addEventListener('pointerup',function(){ drag=false; });
+  box.addEventListener('pointercancel',function(){ drag=false; });
+  (function idle(){ if(!drag){ spin+=0.05+(vel*0.001); vel*=0.94; layout(); } requestAnimationFrame(idle); })();
+
+  var colors=['#e7c07a','#e79aae','#f2e2c4','#d9a066','#c9a9d6'];
+  var field=document.getElementById('balloonfield'), note=document.getElementById('balloonNote');
+  var hidden=['you make ordinary days feel like constellations.','i’d find you in every universe.','my favourite hello is you.','ten years from now, still you.'];
+  var popped=0;
+  for(var i=0;i<10;i++){
+    var b=document.createElement('button'); b.className='balloon';
+    b.style.background='radial-gradient(circle at 34% 28%,#fff8,transparent 45%), '+colors[i%colors.length];
+    b.setAttribute('aria-label','balloon');
+    b.addEventListener('click',function(){
+      if(this.classList.contains('pop')) return;
+      this.classList.add('pop'); popped++;
+      if(popped===3||popped===6) note.textContent=hidden[(popped/3)-1];
+      if(popped>=10) note.textContent='You popped them all! ❤️ you always find the good ones.';
+    });
+    field.appendChild(b);
+  }
+
+  var lines=['you make ordinary days feel like constellations.','tea going cold beside an open book, and you beside me.','stay a while. i’m not done choosing you.','you. always you. 🤍'];
+  var cg=document.getElementById('cardgrid');
+  lines.forEach(function(t){
+    var b=document.createElement('button'); b.className='flip';
+    b.innerHTML='<div class="in"><div class="face front">tap to open</div><div class="face back">'+t+'</div></div>';
+    b.addEventListener('click',function(){ this.classList.toggle('open'); });
+    cg.appendChild(b);
+  });
+
+  var pond=document.getElementById('heartpond'), count=document.getElementById('heartCount'), caught=0;
+  for(var h=0;h<6;h++){
+    var hb=document.createElement('button'); hb.textContent='❤️';
+    hb.style.left=(8+Math.random()*78)+'%'; hb.style.top=(10+Math.random()*70)+'%';
+    hb.addEventListener('click',function(){
+      if(this.classList.contains('gone')) return;
+      this.classList.add('gone'); caught++;
+      count.textContent='hearts caught: '+caught+(caught>=10?' — ten hearts, all yours ❤️':'');
+      var el=this; setTimeout(function(){ el.classList.remove('gone'); el.style.left=(8+Math.random()*78)+'%'; el.style.top=(10+Math.random()*70)+'%'; },600);
+    });
+    pond.appendChild(hb);
+  }
+
+  var gifts=[
+   ['GIVA 925 Silver Heart Pendant','₹1,494','https://amazon.in/dp/B08BJS58LD'],
+   ['Skinn by Titan Nude Perfume 50ml','₹1,595','https://amazon.in/dp/B0785H4JZ9'],
+   ['GIVA Evil Eye Anklet','₹1,267','https://amazon.in/dp/B0CX1JSXY6'],
+   ['GIVA Evil Eye Bracelet','₹1,687','https://amazon.in/dp/B0BYZCQ9TP'],
+   ['FAE Beauty Lip Kit','₹1,119','https://amazon.in/dp/B0GHXZ4FVZ'],
+   ['The Body Shop Cupid Gift Set','₹2,245','https://amazon.in/dp/B0GGYSGYYS'],
+   ['EM5 Body Mist Gift Set','₹499','https://amazon.in/dp/B0H99P3JQS'],
+   ['HUG ’n’ FEEL Teddy Bear 25cm','price on the page','https://amazon.in/HUG-FEEL-SOFT-TOYS-Girlfriend/dp/B08X3R2CS7'],
+   ['IGP Gifts for Girlfriend','price on the page','https://www.igp.com/gifts-for-girlfriend']
+  ];
+  var gg=document.getElementById('giftgrid');
+  gifts.forEach(function(g){
+    var d=document.createElement('div'); d.className='gift';
+    d.innerHTML='<div class="n">'+g[0]+'</div><div class="pr">'+g[1]+'</div><a target="_blank" rel="noopener" href="'+g[2]+'">Buy</a>';
+    gg.appendChild(d);
+  });
+  document.getElementById('buyBtn').addEventListener('click',function(){ document.getElementById('giftgrid').scrollIntoView({behavior:'smooth'}); });
+
+  var ans=document.getElementById('answer');
+  Array.prototype.forEach.call(document.querySelectorAll('#question .btn'),function(b){
+    b.addEventListener('click',function(){
+      ans.textContent='then this universe is ours, always ✨';
+      var box=document.getElementById('sparkles');
+      for(var i=0;i<30;i++){
+        var s=document.createElement('i'); s.textContent=Math.random()<.5?'✨':'❤️';
+        s.style.left=(Math.random()*100)+'vw';
+        s.style.animationDuration=(2+Math.random()*2)+'s';
+        s.style.animationDelay=(Math.random()*0.8)+'s';
+        box.appendChild(s); setTimeout(function(el){return function(){el.remove();};}(s),4500);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
